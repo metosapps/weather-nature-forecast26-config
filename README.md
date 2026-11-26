@@ -5,16 +5,16 @@ This repository belongs only to `app.weather.metaapps.forecast26`, the Weather N
 - Repository: `https://github.com/metosapps/weather-nature-forecast26-config`
 - App endpoint: `https://raw.githubusercontent.com/metosapps/weather-nature-forecast26-config/main/config.json`
 - Public pages: `https://metosapps.github.io/weather-nature-forecast26-config/`
-- Current revision: `2026-11-02.forecast26.4`, config version `4`
+- Current revision: `2026-11-26.forecast26.5`, config version `5`
 - Initial revision (historical): `2026-10-26.forecast26.1`, config version `1`
 - This repository contains public config and static pages. Their publication does not establish app-store availability or production monetization readiness.
 - App-specific support email, confirmed by the owner: `contact@agafaycamels.com`.
 
-## Initial state
+## Current State
 
-All advertising is disabled: global, production, kill switch, all four format switches and all fifteen placement switches remain false. Version 4 stores the Weather Nature AdMob app ID and four format-specific unit IDs; availability of IDs does not activate advertising. Releases before version code 7 retain the sample App ID and will not match the production configuration. Verify the actual installed APK and obtain explicit owner authorization before enabling any ads.
+On November 26, 2026 the owner confirmed version 1.2.3 / code 7 is live and explicitly requested production ads. Config version 5 enables the global, production and kill-switch gates, all four formats and fourteen placements, retaining this app's existing App ID and unit IDs. `interstitial_splash` stays OFF: standard interstitials must not be shown on app load (https://support.google.com/admob/answer/6201362). Banner collapsible options remain false. Releases before version code 7 retain the sample App ID and will not match this production configuration. Actual consent eligibility and ad delivery still require device/account verification.
 
-Samsung IAP is enabled for the four Weather Nature products in Seller Portal content ID `000009363750`. Advertising remains disabled. Catalog, checkout, receipt verification and Restore must be checked on the actual app and an eligible Samsung account; enabling configuration does not itself establish that a purchase can complete. See `SamsungIAP-SETUP.md` for the configuration contract.
+Samsung IAP remains enabled and unchanged for the four Weather Nature products in Seller Portal content ID `000009363750`. Catalog, checkout, receipt verification and Restore must be checked on the actual app and an eligible Samsung account; enabling configuration does not itself establish that a purchase can complete. See `SamsungIAP-SETUP.md` for the configuration contract.
 
 Maintenance and update prompts are disabled. The initial minimum/latest app version code is 1 for both existing store-schema entries. The app's active store is Galaxy Store. Google Play metadata is retained for schema compatibility; it does not claim a Play listing or release.
 
@@ -42,7 +42,9 @@ Keep bundled defaults and the initial public config consistent. This repository 
 | `global_cooldown_seconds` / `max_fullscreen_per_session` | Shared full-screen bounds |
 | banner `collapsible` | Request an expanded banner only where compiled support exists |
 
-The fifteen existing placement keys and their pacing values are retained. Banner/native minimum intervals are 60 seconds. Navigation interstitial remains every third eligible action, at least 90 seconds apart, up to 3 per session and 10 per day; splash remains 1 per session and 2 per day. App-open keeps a 180-second interval and 30-second initial delay, while disabled. The shared full-screen interval is 90 seconds and cap is 5.
+The fifteen existing placement keys and their pacing values are retained. Banner/native minimum intervals are 60 seconds. Navigation interstitial remains every third eligible action, at least 90 seconds apart, up to 3 per session and 10 per day. Splash interstitial remains disabled. App-open keeps a 180-second interval and 30-second initial delay. The shared full-screen interval is 90 seconds and cap is 5. Premium, consent and lifecycle gates remain authoritative.
+
+Rollback: publish a higher `config_version` and revision with `kill_switches.ads_enabled`, `ads.enabled`, `ads.production_enabled`, format and placement flags false. Do not lower the version or change IAP. Changes propagate on a successful client refresh; CDN caching and offline devices delay propagation.
 
 Remote values cannot bypass consent, paid status, billing UI, foreground/visibility, active full-screen or maintenance/update gates. QA uses official sample units only when all relevant switches permit a request. Production requires this package's verified App ID and units, a matching release manifest, and explicit owner authorization after this exact app is live.
 
